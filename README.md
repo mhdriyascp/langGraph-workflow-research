@@ -1,0 +1,107 @@
+# LangGraph Workflow Research
+
+A collection of Jupyter notebooks for learning how to build stateful and parallel workflows with [LangGraph](https://github.com/langchain-ai/langgraph). The examples progress from deterministic Python nodes to local LLM workflows powered by Ollama and Qwen.
+
+## Included workflows
+
+1. **Temperature conversion** — Converts Celsius to Fahrenheit and labels the resulting weather condition using two sequential nodes.
+2. **Simple Q&A** — Sends a question to a local Qwen model through a single LangGraph node.
+3. **Prompt chaining** — Generates a blog outline and passes it to a second node that writes the full article.
+4. **Employee analytics** — Runs salary, bonus, and project evaluations in parallel before combining their results into a summary.
+5. **Essay evaluation** — Evaluates language, analytical depth, and clarity in parallel using structured LLM output, then produces an overall score and feedback.
+
+## Requirements
+
+- Python 3.11 or newer
+- [uv](https://docs.astral.sh/uv/) or `pip`
+- Jupyter Notebook or JupyterLab
+- [Ollama](https://ollama.com/) for the LLM-based notebooks
+- A local Qwen model (the default configuration uses `qwen3.5:4b`)
+
+## Setup
+
+Clone the repository:
+
+```bash
+git clone https://github.com/mhdriyascp/langGraph-workflow-research.git
+cd langGraph-workflow-research
+```
+
+Install the Python dependencies with uv:
+
+```bash
+uv sync
+```
+
+Alternatively, create a virtual environment and use pip:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Install and prepare the local model:
+
+```bash
+ollama pull qwen3.5:4b
+ollama serve
+```
+
+If Ollama is already running as a background service, you do not need to run `ollama serve` again.
+
+## Environment configuration
+
+Copy the example environment file:
+
+```bash
+cp sample.env .env
+```
+
+The Ollama notebooks read `QWEN_MODEL`. The sample also provides a base URL for code that explicitly configures a remote or non-default Ollama server:
+
+```dotenv
+QWEN_MODEL=qwen3.5:4b
+OLLAMA_BASE_URL=http://127.0.0.1:11434
+```
+
+The `.env` file is intentionally ignored by Git. Never commit API keys or other credentials.
+
+## Running the notebooks
+
+Start Jupyter:
+
+```bash
+uv run jupyter lab
+```
+
+If Jupyter is not installed in the project environment, install it first:
+
+```bash
+uv add --dev jupyterlab
+```
+
+Open the notebooks in numerical order to move from basic graph concepts to parallel LLM evaluation.
+
+## Performance notes
+
+Local response time depends on the model size, available memory, prompt length, and requested output length. Prompt chaining performs multiple model calls sequentially, while essay evaluation starts three model branches in parallel. Use `num_predict` to limit output length and `keep_alive` to control how long Ollama keeps the model in memory.
+
+## Project structure
+
+```text
+.
+├── 1.Temperature_Conversion_Workflow.ipynb
+├── 2_Simple_QA_LLM_Workflow.ipynb
+├── 3_Prompt_Chaining_Workflow.ipynb
+├── 4_Employee_analytics_Workflow.ipynb
+├── 5_Essay_workflow.ipynb
+├── pyproject.toml
+├── requirements.txt
+├── sample.env
+└── uv.lock
+```
+
+## License
+
+This project is available under the terms in [LICENSE](LICENSE).
