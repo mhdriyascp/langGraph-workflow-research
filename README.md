@@ -1,6 +1,6 @@
 # LangGraph Workflow Research
 
-A collection of Jupyter notebooks for learning how to build stateful and parallel workflows with [LangGraph](https://github.com/langchain-ai/langgraph). The examples progress from deterministic Python nodes to local LLM workflows powered by Ollama and Qwen.
+A collection of Jupyter notebooks for learning how to build stateful, conditional, and parallel workflows with [LangGraph](https://github.com/langchain-ai/langgraph). The examples progress from deterministic Python nodes to LLM workflows powered by Ollama, Qwen, and Google Gemini.
 
 ## Included workflows
 
@@ -9,6 +9,8 @@ A collection of Jupyter notebooks for learning how to build stateful and paralle
 3. **Prompt chaining** — Generates a blog outline and passes it to a second node that writes the full article.
 4. **Employee analytics** — Runs salary, bonus, and project evaluations in parallel before combining their results into a summary.
 5. **Essay evaluation** — Evaluates language, analytical depth, and clarity in parallel using structured LLM output, then produces an overall score and feedback.
+6. **Content moderation** — Formats a post, analyzes it with deterministic rules, and conditionally routes it for approval, human review, or rejection.
+7. **Review workflow** — Uses structured LLM output to classify review sentiment, respond to positive feedback, or diagnose and respond to negative feedback.
 
 ## Requirements
 
@@ -17,6 +19,7 @@ A collection of Jupyter notebooks for learning how to build stateful and paralle
 - Jupyter Notebook or JupyterLab
 - [Ollama](https://ollama.com/) for the LLM-based notebooks
 - A local Qwen model (the default configuration uses `qwen3.5:4b`)
+- A Google Gemini API key if you switch the review workflow from Ollama to Gemini
 
 ## Setup
 
@@ -58,12 +61,15 @@ Copy the example environment file:
 cp sample.env .env
 ```
 
-The Ollama notebooks read `QWEN_MODEL`. The sample also provides a base URL for code that explicitly configures a remote or non-default Ollama server:
+The notebooks use `QWEN_MODEL` or `OLLAMA_MODEL`, depending on the example. Set both to the local model you want to use. The sample also provides a base URL for code that explicitly configures a remote or non-default Ollama server:
 
 ```dotenv
 QWEN_MODEL=qwen3.5:4b
+OLLAMA_MODEL=qwen3.5:4b
 OLLAMA_BASE_URL=http://127.0.0.1:11434
 ```
+
+To use Gemini in the review workflow, set `GOOGLE_API_KEY` in `.env` and change `get_llm(model_name="ollama")` to `get_llm(model_name="gemini")` in the notebook.
 
 The `.env` file is intentionally ignored by Git. Never commit API keys or other credentials.
 
@@ -81,7 +87,7 @@ If Jupyter is not installed in the project environment, install it first:
 uv add --dev jupyterlab
 ```
 
-Open the notebooks in numerical order to move from basic graph concepts to parallel LLM evaluation.
+Open the notebooks in numerical order to move from basic graph concepts through conditional routing and structured LLM workflows.
 
 ## Performance notes
 
@@ -96,6 +102,8 @@ Local response time depends on the model size, available memory, prompt length, 
 ├── 3_Prompt_Chaining_Workflow.ipynb
 ├── 4_Employee_analytics_Workflow.ipynb
 ├── 5_Essay_workflow.ipynb
+├── 6_Content_Moderation_Workflow.ipynb
+├── 7_Review_workflow.ipynb
 ├── pyproject.toml
 ├── requirements.txt
 ├── sample.env
