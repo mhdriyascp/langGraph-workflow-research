@@ -1,6 +1,6 @@
 # LangGraph Workflow Research
 
-A collection of Jupyter notebooks for learning how to build stateful, conditional, and parallel workflows with [LangGraph](https://github.com/langchain-ai/langgraph). The examples progress from deterministic Python nodes to LLM workflows powered by Ollama, Qwen, and Google Gemini.
+A collection of Jupyter notebooks for learning how to build stateful, conditional, parallel, and iterative workflows with [LangGraph](https://github.com/langchain-ai/langgraph). The examples progress from deterministic Python nodes to LLM workflows powered by Ollama, Qwen, and Google Gemini.
 
 ## Included workflows
 
@@ -10,7 +10,8 @@ A collection of Jupyter notebooks for learning how to build stateful, conditiona
 4. **Employee analytics** — Runs salary, bonus, and project evaluations in parallel before combining their results into a summary.
 5. **Essay evaluation** — Evaluates language, analytical depth, and clarity in parallel using structured LLM output, then produces an overall score and feedback.
 6. **Content moderation** — Formats a post, analyzes it with deterministic rules, and conditionally routes it for approval, human review, or rejection.
-7. **Review workflow** — Uses structured LLM output to classify review sentiment, respond to positive feedback, or diagnose and respond to negative feedback.
+7. **Review workflow** — Uses Gemini structured output to classify review sentiment, respond to positive feedback, or diagnose a negative review by issue type, tone, and urgency before generating a support response.
+8. **Iterative post workflow** — Uses Ollama to generate a Facebook post, Gemini to evaluate it with structured output, and Qwen to optimize rejected drafts until the post is approved or reaches the configured iteration limit. Reducers preserve post and feedback history across the loop.
 
 ## Requirements
 
@@ -19,7 +20,7 @@ A collection of Jupyter notebooks for learning how to build stateful, conditiona
 - Jupyter Notebook or JupyterLab
 - [Ollama](https://ollama.com/) for the LLM-based notebooks
 - A local Qwen model (the default configuration uses `qwen3.5:4b`)
-- A Google Gemini API key if you switch the review workflow from Ollama to Gemini
+- A Google Gemini API key for the review and iterative post workflows
 
 ## Setup
 
@@ -69,7 +70,7 @@ OLLAMA_MODEL=qwen3.5:4b
 OLLAMA_BASE_URL=http://127.0.0.1:11434
 ```
 
-To use Gemini in the review workflow, set `GOOGLE_API_KEY` in `.env` and change `get_llm(model_name="ollama")` to `get_llm(model_name="gemini")` in the notebook.
+Set `GOOGLE_API_KEY` to run the Gemini-backed review and evaluation steps. The review notebook currently selects Gemini by default. The iterative workflow also requires both local model variables: `OLLAMA_MODEL` for post generation and `QWEN_MODEL` for post optimization.
 
 The `.env` file is intentionally ignored by Git. Never commit API keys or other credentials.
 
@@ -87,11 +88,11 @@ If Jupyter is not installed in the project environment, install it first:
 uv add --dev jupyterlab
 ```
 
-Open the notebooks in numerical order to move from basic graph concepts through conditional routing and structured LLM workflows.
+Open the notebooks in numerical order to move from basic graph concepts through conditional routing, structured LLM output, and bounded feedback loops.
 
 ## Performance notes
 
-Local response time depends on the model size, available memory, prompt length, and requested output length. Prompt chaining performs multiple model calls sequentially, while essay evaluation starts three model branches in parallel. Use `num_predict` to limit output length and `keep_alive` to control how long Ollama keeps the model in memory.
+Local response time depends on the model size, available memory, prompt length, and requested output length. Prompt chaining performs multiple model calls sequentially, while essay evaluation starts three model branches in parallel. The iterative post workflow can make several sequential generation, evaluation, and optimization calls before it stops. Use `num_predict` to limit output length and `keep_alive` to control how long Ollama keeps the model in memory.
 
 ## Project structure
 
@@ -104,6 +105,7 @@ Local response time depends on the model size, available memory, prompt length, 
 ├── 5_Essay_workflow.ipynb
 ├── 6_Content_Moderation_Workflow.ipynb
 ├── 7_Review_workflow.ipynb
+├── 8_Iterative_Workflows.ipynb
 ├── pyproject.toml
 ├── requirements.txt
 ├── sample.env
