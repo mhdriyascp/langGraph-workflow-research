@@ -83,6 +83,8 @@ uv add --dev jupyterlab
 
 Open the notebooks in numerical order to move from basic graph concepts through conditional routing, structured LLM output, bounded feedback loops, checkpointed state, and fault-tolerant resume behavior.
 
+Each notebook begins with a self-contained learning reference covering its objective, graph flow, state lifecycle, node logic, design trade-offs, production considerations, and review questions. The notes are designed to make the notebooks useful for later revision without requiring the code to be rerun.
+
 The persistence notebook uses `InMemorySaver`, so its checkpoints last only for the current Python process. Use a durable LangGraph checkpointer when state must survive a kernel or application restart.
 
 ## Visual learning guide
