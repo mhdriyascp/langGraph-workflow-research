@@ -85,6 +85,10 @@ Open the notebooks in numerical order to move from basic graph concepts through 
 
 The persistence notebook uses `InMemorySaver`, so its checkpoints last only for the current Python process. Use a durable LangGraph checkpointer when state must survive a kernel or application restart.
 
+## Visual learning guide
+
+Open [`LangGraph_Research_Learning.excalidraw`](LangGraph_Research_Learning.excalidraw) in [Excalidraw](https://excalidraw.com/) for an editable visual study guide covering the theory, data flow, diagrams, trade-offs, and production considerations behind all nine workflows.
+
 ## Performance notes
 
 Local response time depends on the model size, available memory, prompt length, and requested output length. Prompt chaining performs multiple model calls sequentially, while essay evaluation starts three model branches in parallel. The iterative post workflow can make several sequential generation, evaluation, and optimization calls before it stops. Use `num_predict` to limit output length and `keep_alive` to control how long Ollama keeps the model in memory.
@@ -102,6 +106,7 @@ Local response time depends on the model size, available memory, prompt length, 
 ├── 7_Review_workflow.ipynb
 ├── 8_Iterative_Workflows.ipynb
 ├── 9_Persistence.ipynb
+├── LangGraph_Research_Learning.excalidraw
 ├── pyproject.toml
 ├── sample.env
 └── uv.lock
