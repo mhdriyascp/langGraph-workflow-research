@@ -17,7 +17,7 @@ A collection of Jupyter notebooks for learning how to build stateful, conditiona
 ## Requirements
 
 - Python 3.11 or newer
-- [uv](https://docs.astral.sh/uv/) or `pip`
+- [uv](https://docs.astral.sh/uv/)
 - Jupyter Notebook or JupyterLab
 - [Ollama](https://ollama.com/) for the LLM-based notebooks
 - A local Qwen model (the default configuration uses `qwen3.5:4b`)
@@ -32,18 +32,10 @@ git clone https://github.com/mhdriyascp/langGraph-workflow-research.git
 cd langGraph-workflow-research
 ```
 
-Install the Python dependencies with uv:
+Install the locked project dependencies with uv:
 
 ```bash
 uv sync
-```
-
-Alternatively, create a virtual environment and use pip:
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
 ```
 
 Install and prepare the local model:
@@ -111,7 +103,6 @@ Local response time depends on the model size, available memory, prompt length, 
 ├── 8_Iterative_Workflows.ipynb
 ├── 9_Persistence.ipynb
 ├── pyproject.toml
-├── requirements.txt
 ├── sample.env
 └── uv.lock
 ```
