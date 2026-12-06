@@ -12,6 +12,7 @@ A collection of Jupyter notebooks for learning how to build stateful, conditiona
 6. **Content moderation** — Formats a post, analyzes it with deterministic rules, and conditionally routes it for approval, human review, or rejection.
 7. **Review workflow** — Uses Gemini structured output to classify review sentiment, respond to positive feedback, or diagnose a negative review by issue type, tone, and urgency before generating a support response.
 8. **Iterative post workflow** — Uses Ollama to generate a Facebook post, Gemini to evaluate it with structured output, and Qwen to optimize rejected drafts until the post is approved or reaches the configured iteration limit. Reducers preserve post and feedback history across the loop.
+9. **Persistence and fault tolerance** — Uses LangGraph's in-memory checkpointer to keep separate thread histories, inspect checkpoints, update earlier state, and resume a multi-step workflow after a simulated interruption.
 
 ## Requirements
 
@@ -88,7 +89,9 @@ If Jupyter is not installed in the project environment, install it first:
 uv add --dev jupyterlab
 ```
 
-Open the notebooks in numerical order to move from basic graph concepts through conditional routing, structured LLM output, and bounded feedback loops.
+Open the notebooks in numerical order to move from basic graph concepts through conditional routing, structured LLM output, bounded feedback loops, checkpointed state, and fault-tolerant resume behavior.
+
+The persistence notebook uses `InMemorySaver`, so its checkpoints last only for the current Python process. Use a durable LangGraph checkpointer when state must survive a kernel or application restart.
 
 ## Performance notes
 
@@ -106,6 +109,7 @@ Local response time depends on the model size, available memory, prompt length, 
 ├── 6_Content_Moderation_Workflow.ipynb
 ├── 7_Review_workflow.ipynb
 ├── 8_Iterative_Workflows.ipynb
+├── 9_Persistence.ipynb
 ├── pyproject.toml
 ├── requirements.txt
 ├── sample.env
