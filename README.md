@@ -194,20 +194,15 @@ flowchart TB
 ## 10. Human-in-the-loop chat
 
 ```mermaid
-sequenceDiagram
-    participant U as Caller
-    participant G as Graph / chat node
-    participant M as Gemini
-    U->>G: Invoke with user message and thread ID
-    G-->>U: interrupt returns approval request to caller
-    U->>G: Command resumes the same thread with a decision
-    alt approved field is exactly "no"
-        G-->>U: Append AIMessage with rejection and finish
-    else Any other input
-        G->>M: Invoke with message history
-        M-->>G: Return reply
-        G-->>U: Append reply and finish
-    end
+flowchart TD
+    A["Caller sends a message with a thread ID"] --> B["Chat pauses for approval"]
+    B --> C["Caller resumes the same thread with a decision"]
+    C --> D{"Is the input exactly lowercase no?"}
+    D -->|Yes| R["Append the rejection message"]
+    D -->|No| M["Send the message history to Gemini"]
+    M --> G["Append the model reply"]
+    R --> E([END])
+    G --> E
 ```
 
 **An interrupt crosses the caller boundary.** The graph topology is START → chat → END. Inside `chat`, `interrupt(...)` suspends execution before the model call. The caller reads the question from `result["__interrupt__"][0].value`, collects a decision, and passes it back with `Command(resume={"approved": user_input})` and the same thread configuration. The node re-enters, and the interrupt delivers the supplied decision. The `add_messages` reducer merges the returned AI message into the conversation.
