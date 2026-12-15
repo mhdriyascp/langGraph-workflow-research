@@ -1,6 +1,6 @@
 # LangGraph Workflow Research
 
-Twelve Python notebooks explore how to decide what runs next, what each step needs to know, and what survives between steps. Start with workflow 1 to follow a value through a graph. Workflows 4–8 introduce parallel work, decisions, and loops. Workflows 9–12 cover checkpoints, human approval, and composing graphs.
+Thirteen Python notebooks explore how to decide what runs next, what each step needs to know, and what survives between steps. Start with workflow 1 to follow a value through a graph. Workflows 4–8 introduce parallel work, decisions, and loops. Workflows 9–12 cover checkpoints, human approval, and composing graphs. Workflow 13 explores guardrails for agents that use tools.
 
 | Workflow | Notebook | Question to study |
 | --- | --- | --- |
@@ -16,8 +16,9 @@ Twelve Python notebooks explore how to decide what runs next, what each step nee
 | 10 | [Human-in-the-loop chat](10_HITL.ipynb) | How does a caller return a decision to a paused node? |
 | 11 | [Subgraph with separate state](11_subgraph.ipynb) | Where should two different schemas exchange values? |
 | 12 | [Subgraph with shared state](12_subgraph_shared.ipynb) | When can a compiled child serve directly as a parent node? |
+| 13 | [Guardrails crash course](13_guardrails_crash_course.ipynb) | Where can an agent filter input, review output, or pause a tool call for approval? |
 
-The editable canvas covers the same twelve workflows. [Open the Excalidraw learning guide](LangGraph_Research_Learning.excalidraw).
+The editable canvas covers workflows 1–12. [Open the Excalidraw learning guide](LangGraph_Research_Learning.excalidraw).
 
 ## Run the notebooks
 
@@ -33,12 +34,12 @@ cp sample.env .env
 | Workflows | Model setup used by the examples |
 | --- | --- |
 | 1, 4, 6 | Python calculations and rules. No model service required. |
-| 2, 5, 9 | Local Ollama model selected by `QWEN_MODEL`. |
+| 2, 5, 9, 13 | Local Ollama model selected by `QWEN_MODEL`. |
 | 3 | Local Ollama model selected by `OLLAMA_MODEL`. |
 | 7, 10, 11, 12 | Gemini. Set `GOOGLE_API_KEY` in the local environment and check that your account can use the model IDs in the cells. Workflow 7 also defines a local model option. |
 | 8 | Ollama for generation and optimization, Gemini for evaluation. Set both local model variables and the Gemini key. |
 
-For the local examples, pull the model with `ollama pull qwen3.5:4b` and start the service with `ollama serve` if it is not already running. Set the variables used by the notebooks in your local `.env` file.
+Run `ollama list` to find installed model tags. For workflow 13, set `QWEN_MODEL` to the exact tag of a chat model that supports tool calling. To use the example tag below, pull the model with `ollama pull qwen3.5:4b` and start the service with `ollama serve` if it is not already running. Set the variables used by the notebooks in your local `.env` file.
 
 ```dotenv
 QWEN_MODEL=qwen3.5:4b
@@ -248,6 +249,12 @@ flowchart LR
 **Use a compiled graph as a node.** Both builders use `ParentState`. The parent registers the compiled translator with `add_node("translate", subgraph)`. When execution reaches it, the child reads `answer_eng` and returns an `answer_hin` update through the shared schema. The final parent state retains the original question and both answers.
 
 **Compare the composition choices.** Workflows 11 and 12 both make an English answer and translate it into Hindi. In 11, a wrapper owns the field mapping, so the translator can keep its own vocabulary. In 12, the matching keys remove that conversion step and make their meaning a contract between parent and child. As a review exercise, imagine renaming the parent's `answer_eng` to `english_text`. In 11 the wrapper can absorb the rename. In 12 the node that writes the key and the child that reads it must agree on the new name.
+
+## 13. Guardrails crash course
+
+Compare a keyword filter with a model asked to classify the same inputs as `SAFE` or `UNSAFE`. Then follow a request through LangChain middleware. A before-agent hook can stop a request, PII middleware can redact an email address, and an after-agent hook can replace a flagged reply.
+
+The tool approval exercise pauses a simulated email or database operation and resumes it with a decision on the same thread. The final healthcare example combines input filtering, PII redaction, and human approval for appointment booking.
 
 ## License
 
